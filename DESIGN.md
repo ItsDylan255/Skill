@@ -14,10 +14,10 @@ Alle drei Apps nutzen dieselben Bibliotheken für dieselben Aufgaben – das Aus
 
 | Aufgabe | Bibliothek | Skill | Slate | Self |
 |---|---|---|---|---|
-| Fenster, Menüs (Fokus, Esc-Reihenfolge, Positionierung) | [Base UI](https://base-ui.com) `@base-ui/react` | ✓ | offen | offen |
-| Befehlssuche (Strg+K) | [cmdk](https://github.com/pacocoursey/cmdk) | ✓ | offen | offen |
-| Meldungen unten rechts, mit Knopf („Rückgängig“) | [Sonner](https://sonner.emilkowal.ski) | ✓ | offen | offen |
-| Rollende Zahlen (Timer, Statistiken) | [NumberFlow](https://number-flow.barvian.me) `@number-flow/react` | ✓ | offen | offen |
+| Fenster, Menüs (Fokus, Esc-Reihenfolge, Positionierung) | [Base UI](https://base-ui.com) `@base-ui/react` | ✓ | ✓ | ✓ |
+| Befehlssuche (Strg+K) | [cmdk](https://github.com/pacocoursey/cmdk) | ✓ | ✓ | ✓ |
+| Meldungen unten rechts, mit Knopf („Rückgängig“) | [Sonner](https://sonner.emilkowal.ski) | ✓ | ✓ | ✓ |
+| Rollende Zahlen (Timer, Statistiken) | [NumberFlow](https://number-flow.barvian.me) `@number-flow/react` | ✓ | ✓ | ✓ |
 | Symbole | Lucide | ✓ | ✓ | ✓ |
 | Vorlage für neue Bausteine | [shadcn/ui](https://ui.shadcn.com) – abschauen, nicht übernehmen | | | |
 
@@ -86,7 +86,7 @@ Achtung: `muted` bedeutet in Slate eine **Fläche**, im Skill den **Nebentext**.
 - **Strg+K** öffnet die Befehlssuche: ohne Eingabe Aktionen und Ziele zum Hinspringen, mit Eingabe gefundene Einträge zuerst. Die Suche ist unscharf („qntz“ findet „Quintenzirkel“).
 - **Ziehen** startet erst nach ein paar Pixeln Bewegung, nie nach Zeit (Gedrückthalten funktioniert im App-Fenster nicht zuverlässig).
   Während des Ziehens zeigt der Mauszeiger überall die greifende Hand. Der Klick am Ende des Ziehens öffnet nichts.
-- **Löschen** passiert sofort, eine Meldung bietet 6 Sekunden lang „Rückgängig“ an; erst danach wird wirklich gelöscht. Nachfragen nur noch, wo nichts rückgängig zu machen ist (z. B. Hobby löschen). In Slate fragt Löschen noch nach.
+- **Löschen** passiert sofort, eine Meldung bietet 6 Sekunden lang „Rückgängig“ an; erst danach wird wirklich gelöscht. Nachfragen nur noch, wo nichts rückgängig zu machen ist (z. B. Hobby oder Projekt löschen). Slate stellt gelöschte Aufgaben über das weiche Löschen wieder her.
 - **Text** lässt sich nur in Feldern markieren (App, kein Dokument).
 - **Speichern** passiert automatisch beim Verlassen eines Feldes. Es gibt keinen Speichern-Knopf.
 - **Neu anlegen** öffnet das Fenster des neuen Elements. Ohne Namen geschlossen, wird es verworfen. „Weitere erstellen“ hält das Fenster für das nächste offen.
