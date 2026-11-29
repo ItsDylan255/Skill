@@ -4,7 +4,6 @@ import {
   Map as MapIcon,
   Ellipsis,
   Flag,
-  GanttChart,
   LayoutDashboard,
   Bookmark,
   ListChecks,
@@ -160,7 +159,6 @@ export const TABS: { path: string; id: string; label: string; icon: ReactNode }[
   { path: "/plan", id: "plan", label: "Plan", icon: <MapIcon /> },
   { path: "/list", id: "list", label: "Merkliste", icon: <Bookmark /> },
   { path: "/goals", id: "goals", label: "Ziele", icon: <Flag /> },
-  { path: "/phases", id: "phases", label: "Phasen", icon: <GanttChart /> },
 ];
 
 /**

@@ -39,7 +39,6 @@ export function DashboardPage() {
   const openGoals = data.goals
     .filter((g) => g.status === "open")
     .sort((a, b) => (a.deadline ?? "9999").localeCompare(b.deadline ?? "9999"));
-  const phase = d.activePhase();
   const hasData = data.exercises.length > 0;
 
   return (
@@ -155,20 +154,6 @@ export function DashboardPage() {
               </div>
 
               <div className="flex flex-col gap-4">
-                {phase && (
-                  <Card className="p-4">
-                    <div className="text-xs text-muted">Aktuelle Phase</div>
-                    <Link to={`${base}/phases`} className="mt-0.5 block text-sm font-semibold hover:underline">
-                      {phase.name}
-                    </Link>
-                    {phase.description && <p className="mt-1 text-xs text-muted">{phase.description}</p>}
-                    {phase.end_date && (
-                      <p className="mt-2 text-xs text-muted">
-                        bis {parseDateKey(phase.end_date).toLocaleDateString("de-DE")}
-                      </p>
-                    )}
-                  </Card>
-                )}
                 {data.knowledgeBases.length > 0 && (
                   <Section
                     title="Plan"

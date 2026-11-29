@@ -96,14 +96,6 @@ export async function seedExamples() {
   const technik = await cat("Technik", "#8b5cf6");
   const repertoire = await cat("Repertoire", "#ec4899");
 
-  const phase = await repo.createPhase({
-    hobby_id: g,
-    name: "Phase 1 – Technik-Fundament",
-    description: "Saubere Grundtechnik in beiden Händen aufbauen.",
-    start_date: daysFromNow(-30),
-    end_date: daysFromNow(60),
-  });
-
   const stringSkip = await exercise(g, picking, "String Skipping Picking", {
     tools: ["countdown", "metronome"],
     bpm: 80,
@@ -256,7 +248,7 @@ export async function seedExamples() {
 
   await repo.createGoal({
     hobby_id: g,
-    phase_id: phase,
+    phase_id: null,
     name: "Alternate Picking mit 140 BPM",
     description: "16tel, sauber, drei Mal hintereinander.",
     deadline: daysFromNow(90),
@@ -268,7 +260,7 @@ export async function seedExamples() {
   });
   await repo.createGoal({
     hobby_id: g,
-    phase_id: phase,
+    phase_id: null,
     name: "Ersten Song komplett spielen",
     description: "",
     deadline: daysFromNow(5),

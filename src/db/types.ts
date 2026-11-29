@@ -239,7 +239,6 @@ export interface Item {
 export interface HobbyData {
   hobby: Hobby;
   categories: Category[];
-  phases: Phase[];
   exercises: Exercise[];
   links: Link[];
   attachments: Attachment[];

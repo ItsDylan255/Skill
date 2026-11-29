@@ -17,7 +17,6 @@ import { SongsPage } from "./pages/SongsPage";
 import { ExercisesPage } from "./pages/ExercisesPage";
 import { GoalsPage } from "./pages/GoalsPage";
 import { PlanBasePage, PlanPage } from "./pages/PlanPage";
-import { PhasesPage } from "./pages/PhasesPage";
 import { PracticePage } from "./pages/PracticePage";
 import { RoutinesPage } from "./pages/RoutinesPage";
 import { WelcomePage } from "./pages/WelcomePage";
@@ -78,7 +77,6 @@ function HobbyShell() {
           <Route path="routines" element={<RoutinesPage />} />
           <Route path="practice/:kind/:id" element={<PracticePage />} />
           <Route path="goals" element={<GoalsPage />} />
-          <Route path="phases" element={<PhasesPage />} />
           <Route path="*" element={<Navigate to="." replace />} />
         </Routes>
       </div>

@@ -15,7 +15,6 @@ import type {
   Metric,
   MetricValue,
   Note,
-  Phase,
   Routine,
   RoutineItem,
   Session,
@@ -91,7 +90,6 @@ export async function loadHobbyData(hobbyId: number): Promise<HobbyData | null> 
 
   const [
     categories,
-    phases,
     rawExercises,
     links,
     attachments,
@@ -107,7 +105,6 @@ export async function loadHobbyData(hobbyId: number): Promise<HobbyData | null> 
     goals,
   ] = await Promise.all([
     byHobby<Category>("category", "name"),
-    byHobby<Phase>("phase", "position, id"),
     byHobby<Omit<Exercise, "tools"> & { tools: string }>("exercise", "position, id"),
     byExercise<Link>("link"),
     byExercise<Attachment>("attachment"),
@@ -177,7 +174,6 @@ export async function loadHobbyData(hobbyId: number): Promise<HobbyData | null> 
   return {
     hobby,
     categories,
-    phases,
     exercises,
     links,
     attachments,
@@ -198,11 +194,11 @@ export async function loadHobbyData(hobbyId: number): Promise<HobbyData | null> 
   };
 }
 
-// ---------- Categories & phases ----------
+// ---------- Categories ----------
 
 /** Stores a manual order: position = index in `ids`. */
 export async function reorder(
-  table: "hobby" | "exercise" | "routine" | "goal" | "phase" | "knowledge_base" | "topic" | "routine_item" | "item" | "song_section",
+  table: "hobby" | "exercise" | "routine" | "goal" | "knowledge_base" | "topic" | "routine_item" | "item" | "song_section",
   ids: number[],
 ) {
   for (let i = 0; i < ids.length; i++) await update(table, ids[i], { position: i });
@@ -212,10 +208,6 @@ export const createCategory = (c: Omit<Category, "id" | "hidden_in_exercises">) 
 export const updateCategory = (id: number, p: Partial<Category>) => update("category", id, p);
 export const deleteCategory = (id: number) => remove("category", id);
 
-export const createPhase = (p: Omit<Phase, "id" | "position"> & { position?: number }) =>
-  insert("phase", { ...p, position: p.position ?? Math.floor(Date.now() / 1000) });
-export const updatePhase = (id: number, p: Partial<Phase>) => update("phase", id, p);
-export const deletePhase = (id: number) => remove("phase", id);
 
 // ---------- Exercises ----------
 

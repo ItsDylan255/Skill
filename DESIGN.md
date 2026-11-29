@@ -125,6 +125,6 @@ Achtung: `muted` bedeutet in Slate eine **Fläche**, im Skill den **Nebentext**.
 
 - **Slate:** Board mit Status-Spalten, Backlog, Kalender, Gantt, Prioritäten, Fälligkeiten, Mehrfachauswahl, Archiv.
 - **Skill:** Übungsmodus mit Timer und Metronom, Messwerte und Fortschritt, Lern-Stand von Themen
-  (Neu / Am Lernen / Verstanden), Serien, Routinen, Ziele, Phasen.
+  (Neu / Am Lernen / Verstanden), Serien, Routinen, Ziele.
 
 Diese Teile dürfen eigen aussehen, bauen aber auf den Bausteinen aus Abschnitt 1 auf.

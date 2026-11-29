@@ -17,7 +17,6 @@ Self; gemeinsame Gestaltung siehe [DESIGN.md](DESIGN.md).
 | **Plan** | Je Plan ein Thema, das man lernen will, aufgeteilt in Schritte (Neu → Am Lernen → Verstanden) |
 | **Merkliste** | Links, Bücher, Videos |
 | **Ziele** | Langzeitziele mit Fortschritt und Deadline |
-| **Phasen** | In welcher Phase man gerade steckt |
 
 Dazu ein Übungsmodus mit Countdown/Stoppuhr und Metronom, nachgetragene Übungszeit,
 Rechtsklick-Menüs und eine Befehlssuche (Strg+K).
@@ -46,7 +45,7 @@ Anhänge im Unterordner `attachments` (Pfad stammt noch vom früheren Namen „H
 | `src/domain` | Reine Logik: Messwerte, Abschlusskriterien, Ziel-Fortschritt, Serien, Plan (mit Tests) |
 | `src/lib` | Store (Neuladen nach Änderungen), Sounds & Metronom, Theme, Plattform-Funktionen, UI-Zustand |
 | `src/components` | UI-Bausteine, Layout, Fenster, Rechtsklick-Menüs, Befehlssuche |
-| `src/pages` | Übersicht, Übungen, Songs, Routinen, Plan, Merkliste, Ziele, Phasen, Übungsmodus |
+| `src/pages` | Übersicht, Übungen, Songs, Routinen, Plan, Merkliste, Ziele, Übungsmodus |
 | `src-tauri` | Rust-Hülle: SQL-, Dialog- und Opener-Plugin, Befehle für Anhänge |
 
 Fortschritt wird nie gespeichert, sondern immer aus den Einträgen berechnet.

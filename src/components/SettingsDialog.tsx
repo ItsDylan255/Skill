@@ -18,7 +18,6 @@ export const OPTIONAL_TABS = [
   { id: "plan", label: "Plan" },
   { id: "list", label: "Merkliste" },
   { id: "goals", label: "Ziele" },
-  { id: "phases", label: "Phasen" },
 ] as const;
 
 export function hiddenTabs(hobby: Hobby | undefined): string[] {

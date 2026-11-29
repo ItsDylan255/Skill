@@ -12,6 +12,18 @@
       "runtimeExecutable": "npx",
       "runtimeArgs": ["vite", "preview", "--port", "1431", "--strictPort"],
       "port": 1431
+    },
+    {
+      "name": "slate-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "C:/Users/Dylan/Desktop/Projekte/Projekt Manger/projekt-manager", "run", "dev", "--", "--port", "1433", "--strictPort"],
+      "port": 1433
+    },
+    {
+      "name": "self-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "C:/Users/Dylan/Desktop/Projekte/Self", "run", "dev", "--", "--port", "1434", "--strictPort"],
+      "port": 1434
     }
   ]
 }

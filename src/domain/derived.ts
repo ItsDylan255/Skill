@@ -1,6 +1,5 @@
 import type { Exercise, HobbyData, Topic } from "../db/types";
 import {
-  dateKey,
   evaluateCompletion,
   evaluateGoal,
   groupValuesByRun,
@@ -204,12 +203,5 @@ export class Derived {
         e.category_ids.some((c) => exercise.category_ids.includes(c)),
     );
     return successor && successor.status === "active" ? [successor, ...sameCat] : sameCat;
-  }
-
-  activePhase() {
-    const key = dateKey(this.today);
-    return this.data.phases.find(
-      (p) => (!p.start_date || p.start_date <= key) && (!p.end_date || p.end_date >= key),
-    );
   }
 }
