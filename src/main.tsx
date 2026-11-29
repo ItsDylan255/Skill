@@ -2,10 +2,12 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import { toast } from "./components/ui";
+import { startBackups } from "./lib/backup";
 import { applyTheme, getTheme } from "./lib/theme";
 import "./index.css";
 
 applyTheme(getTheme());
+startBackups();
 
 // a failed database write would otherwise go unnoticed
 window.addEventListener("unhandledrejection", (e) =>

@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { LayoutGrid, Monitor, Moon, Palette, Sun, Trash2 } from "lucide-react";
+import { DatabaseBackup, FolderOpen, LayoutGrid, Monitor, Moon, Palette, RotateCcw, Sun, Trash2 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { deleteHobby, updateHobby } from "../db/repo";
@@ -8,7 +8,8 @@ import { mutate, useHobbies } from "../lib/store";
 import { getTheme, setTheme, type Theme } from "../lib/theme";
 import { setUi, useUi } from "../lib/uiState";
 import { ColorPicker, HobbyIcon, IconPicker } from "./icons";
-import { Button, confirmDialog, Input, Modal, Switch } from "./ui";
+import { Button, confirmDialog, Input, Modal, Switch, toast } from "./ui";
+import { BACKUP_SLOTS, backupsAvailable, listBackups, openBackupFolder, restoreBackup, runBackups, type BackupInfo, type SlotKey } from "../lib/backup";
 
 /** Sections of a hobby that can be switched off (the overview always stays). */
 export const OPTIONAL_TABS = [
@@ -52,6 +53,7 @@ export function SettingsDialog() {
           { value: "system", label: "System", icon: <Monitor size={15} /> },
         ]}
       />
+      {backupsAvailable() && <Backups />}
     </Modal>
   );
 }
@@ -110,6 +112,76 @@ export function HobbySettingsDialog() {
         </div>
       </div>
     </Modal>
+  );
+}
+
+const fmtBackup = (ms: number) =>
+  new Date(ms).toLocaleString("de-DE", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+
+/** The four automatic backups (like in Slate): when each was made, and restore. */
+function Backups() {
+  const [list, setList] = useState<BackupInfo[]>([]);
+  const [busy, setBusy] = useState(false);
+  const reload = () => listBackups().then(setList).catch(() => setList([]));
+  useEffect(() => {
+    reload();
+  }, []);
+
+  const backupNow = async () => {
+    setBusy(true);
+    try {
+      await runBackups(true);
+      await reload();
+      toast("Backup erstellt");
+    } catch (e) {
+      toast(`Backup fehlgeschlagen: ${e}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const restore = async (slot: SlotKey, at: number) => {
+    const ok = await confirmDialog(
+      `Stand vom ${fmtBackup(at)} wiederherstellen? Alles, was danach geändert wurde, wird ersetzt. Der jetzige Stand wird vorher im Backup-Ordner abgelegt.`,
+      { confirmLabel: "Wiederherstellen" },
+    );
+    if (!ok) return;
+    try {
+      await restoreBackup(slot);
+    } catch (e) {
+      toast(`Wiederherstellen fehlgeschlagen: ${e}`);
+    }
+  };
+
+  return (
+    <div className="mt-6">
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <span className="text-xs font-medium text-muted">Backups</span>
+        <span className="flex gap-1">
+          <Button size="sm" variant="ghost" onClick={() => openBackupFolder()}>
+            <FolderOpen size={13} /> Ordner
+          </Button>
+          <Button size="sm" onClick={backupNow} disabled={busy}>
+            <DatabaseBackup size={13} /> Jetzt sichern
+          </Button>
+        </span>
+      </div>
+      <div className="overflow-hidden rounded-lg border border-line">
+        {BACKUP_SLOTS.map((s) => {
+          const b = list.find((x) => x.slot === s.key);
+          return (
+            <div key={s.key} className="flex h-10 items-center gap-3 border-b border-line px-3 text-sm last:border-0">
+              <span className="w-28 shrink-0">{s.label}</span>
+              <span className="tabular flex-1 truncate text-xs text-muted">{b ? fmtBackup(b.modified) : "–"}</span>
+              {b && (
+                <Button size="sm" variant="ghost" onClick={() => restore(s.key, b.modified)}>
+                  <RotateCcw size={13} /> Wiederherstellen
+                </Button>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 

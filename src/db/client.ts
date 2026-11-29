@@ -11,9 +11,19 @@ export interface Db {
 export const isTauri = () =>
   typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
+let closeTauri: (() => Promise<unknown>) | null = null;
+
+/** Closes the database connection (before a backup is copied over it). */
+export async function closeDb() {
+  await closeTauri?.();
+  closeTauri = null;
+  dbPromise = null;
+}
+
 async function openTauriDb(): Promise<Db> {
   const { default: Database } = await import("@tauri-apps/plugin-sql");
   const db = await Database.load("sqlite:hobby-manager.db");
+  closeTauri = () => db.close();
   return {
     select: (sql, params = []) => db.select(sql, params),
     execute: async (sql, params = []) => {
